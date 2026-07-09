@@ -3,7 +3,6 @@
 Deep learning and traditional methods for denoising magnetic measurement signals under high-voltage noise, subway noise, and gaussian noise.
 
 **Release tag:** `v1.0-paper` (configure after GitHub release)  
-**Code version:** commit hash recorded in each run directory as `git_commit.txt`
 
 ## Layout note (paper reproduction scripts)
 
@@ -22,8 +21,26 @@ This repository uses a **paper reproduction script layout**: training and evalua
 
 ## Data
 
-- **Public release:** dataset files are **not** redistributed in this repository (see `data/README.md`).
-- Place data under `datasets/` using tags `data1` (high-voltage_cable), `data3` (subway), `data4` (gaussian_noise).
+This repository expects datasets under `datasets/` (not committed). Legacy CLI tags map as:
+
+| Directory | Description |
+|-----------|-------------|
+| `datasets/high-voltage_cable` | high-voltage noise |
+| `datasets/subway` | subway noise |
+| `datasets/gaussian_noise` | gaussian noise |
+
+Each dataset directory contains matching pairs under two folders (same basename = same index):
+
+```
+datasets/high-voltage_cable/
+├── reference_signal/
+│   └── sample1.txt, sample2.txt, ...
+└── noise_signal/
+    └── sample1.txt, sample2.txt, ...
+```
+
+Reference and noisy files are paired **by filename** (`sample{i}.txt` in both directories).
+
 - Train/test splits are computed in code from `--seed` (default 42) and `--train-ratio` (default 0.8); no external split files.
 
 ## Environment
@@ -85,8 +102,8 @@ Checkpoints go to `output/<dataset>/runs/fold_*` (gitignored).
 
 ```bash
 python scripts/infer_traditional.py --data-roots data1 --max-pairs 10
-python main/visualize_data.py dncnn --data-root data1 --split test
-python main/visualize_data.py tramagnet --data-root data1 --split test
+python main/visualize_data.py dncnn --data-roots data1 --split test
+python main/visualize_data.py tramagnet --data-roots data1 --split test
 ```
 
 ## Evaluation
